@@ -23,6 +23,7 @@
       "displayName": "Unit_test",
       "description": "Unit_test",
       "cacheVariables": {
+        "APP": "Hello_AstraLEO",
         "TARGET": "Unit_test",
         "BOARD": "Win11",
         "PLATFORM": "Win11"

@@ -49,7 +49,7 @@ namespace Calibration {
     }
 
     uint32_t Bias_DAC::mV_to_DAC(double bias_mV) const {
-        const auto bias_range = static_cast<double>(the_high_volt + the_low_volt);
+        const auto bias_range = static_cast<double>(the_high_volt - the_low_volt);
         const auto DAC_range = static_cast<double>(the_high_setpoint - the_low_setpoint);
         const auto coeff = DAC_range / bias_range;
         const auto offset = coeff * (the_high_volt - bias_mV);
