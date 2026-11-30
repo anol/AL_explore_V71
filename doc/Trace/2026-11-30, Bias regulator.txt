@@ -1,0 +1,118 @@
+b dia
+Bias: temp=25.24C, set=-40691mV, volt=5718mV, error=-46409mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1436, mV=-40691, low-set=1105, high-set=1420
+ADC: raw=848, mV=5718, low-set=2048, high-set=1024
+Cnt: cal=18, fail=0
+OK
+mode cal
+OK
+b dac
+OK=1436
+b adc
+OK=850
+b set -35000
+OK=-35000
+b dia
+Bias: temp=25.26C, set=-35000mV, volt=5719mV, error=-46410mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1459, mV=-35000, low-set=1105, high-set=1420
+ADC: raw=798, mV=5713, low-set=2048, high-set=1024
+Cnt: cal=47, fail=0
+OK
+b set -45000
+OK=-45000
+b dia
+Bias: temp=25.26C, set=-45000mV, volt=5719mV, error=-46410mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1420, mV=-45000, low-set=1105, high-set=1420
+ADC: raw=888, mV=5722, low-set=2048, high-set=1024
+Cnt: cal=47, fail=0
+OK
+b adc set
+OK=2048,1024
+b adc set 789 888
+OK=789,888
+b dia
+Bias: temp=25.26C, set=-45000mV, volt=5719mV, error=-46410mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1420, mV=-45000, low-set=1105, high-set=1420
+ADC: raw=888, mV=433, low-set=789, high-set=888
+Cnt: cal=47, fail=0
+OK
+mode idle
+OK
+b dia
+Bias: temp=25.40C, set=-40686mV, volt=434mV, error=-41120mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1436, mV=-40686, low-set=1105, high-set=1420
+ADC: raw=857, mV=434, low-set=789, high-set=888
+Cnt: cal=54, fail=0
+OK
+mode cal
+OK
+b set -35000
+OK=-35000
+b dia
+Bias: temp=25.48C, set=-35000mV, volt=434mV, error=-41117mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1459, mV=-35000, low-set=1105, high-set=1420
+ADC: raw=807, mV=434, low-set=789, high-set=888
+Cnt: cal=132, fail=0
+OK
+b set -45000
+OK=-45000
+b dia
+Bias: temp=25.48C, set=-45000mV, volt=434mV, error=-41117mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1420, mV=-45000, low-set=1105, high-set=1420
+ADC: raw=890, mV=433, low-set=789, high-set=888
+Cnt: cal=132, fail=0
+OK
+b dia
+Bias: temp=25.48C, set=-45000mV, volt=434mV, error=-41117mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1420, mV=-45000, low-set=1105, high-set=1420
+ADC: raw=889, mV=433, low-set=789, high-set=888
+Cnt: cal=132, fail=0
+OK
+mode idle
+
+>>>> measure 45.5V
+
+
+OK
+b dia
+Bias: temp=25.51C, set=-40682mV, volt=434mV, error=-41116mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1437, mV=-40682, low-set=1105, high-set=1420
+ADC: raw=855, mV=434, low-set=789, high-set=888
+Cnt: cal=139, fail=0
+OK
+mode cal
+OK
+b set -45000
+
+>>>> measure 45.0V
+
+
+OK=-45000
+b set -35000
+
+>>>> measure 46.2V
+
+
+OK=-35000
+b set -45000
+OK=-45000
+mode idle
+OK
+b dia
+Bias: temp=25.65C, set=-40677mV, volt=434mV, error=-41111mV
+Cal: 25C=-40700mV, coeff=34mV/C, low-volt=-35000mV, high-volt=-45000mV
+DAC: raw=1437, mV=-40677, low-set=1105, high-set=1420
+ADC: raw=852, mV=434, low-set=789, high-set=888
+Cnt: cal=420, fail=0
+OK
+
+
