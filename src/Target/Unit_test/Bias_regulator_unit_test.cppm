@@ -75,6 +75,7 @@ namespace Unit_test {
         ASSERT_TRUE(the_bias_DAC.set_DAC_mV(Default_volt_high).success());
         ASSERT_EQ(the_bias_DAC.get_DAC_mV(), Default_volt_high);
         ASSERT_EQ(the_bias_DAC.get_DAC_raw(), Default_DAC_high);
+        the_bias_DAC.print_diag();
     }
 
     void Bias_regulator_unit_test::assert_true(bool condition, const char *message) {

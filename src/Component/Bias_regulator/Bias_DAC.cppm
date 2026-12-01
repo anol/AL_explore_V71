@@ -31,15 +31,14 @@ import Type.Abstract_DAC;
 export namespace Calibration {
     class Bias_DAC {
         Abstract::Abstract_DAC &use_DAC;
-        int32_t the_low_setpoint{2048};
-        int32_t the_high_setpoint{1024};
-        int32_t the_low_volt{};
-        int32_t the_high_volt{};
+        double the_low_setpoint{};
+        double the_high_setpoint{};
+        double the_low_volt{};
+        double the_high_volt{};
         int32_t the_DAC_mV{};
 
     public:
-        explicit Bias_DAC(Abstract::Abstract_DAC &DAC) : use_DAC(DAC) {
-        }
+        explicit Bias_DAC(Abstract::Abstract_DAC &DAC) : use_DAC(DAC) {}
 
         void initialize() const;
 
@@ -58,22 +57,16 @@ export namespace Calibration {
             the_high_setpoint = high;
         }
 
-        void get_setpoints(int32_t &low, int32_t &high) const {
-            low = the_low_setpoint;
-            high = the_high_setpoint;
-        }
+        void get_setpoints(int32_t &low, int32_t &high) const ;
 
         void set_setpoint_volt(const int32_t low_volt, const int32_t high_volt) {
             the_low_volt = low_volt;
             the_high_volt = high_volt;
         }
 
-        void get_setpoint_volt(int32_t &low_volt, int32_t &high_volt) const {
-            low_volt = the_low_volt;
-            high_volt = the_high_volt;
-        }
+        void get_setpoint_volt(int32_t &low_volt, int32_t &high_volt) const;
 
     private:
-        [[nodiscard]] uint32_t mV_to_DAC(double calibrated_mV) const;
+        [[nodiscard]] uint32_t mV_to_DAC(double bias_mV) const;
     };
 } // Calibration
