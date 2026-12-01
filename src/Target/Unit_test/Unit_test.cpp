@@ -20,16 +20,29 @@
 * @brief  
 */
 
+#include <windows.h>
+
+static bool enable_ansi() {
+    HANDLE h = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD mode = 0;
+    if (h == INVALID_HANDLE_VALUE || !GetConsoleMode(h, &mode))
+        return false;
+    return SetConsoleMode(h, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING) != 0;
+}
+
 import Bias_regulator_unit_test;
 
 namespace Unit_test {
-    int run_test() {
-        Bias_regulator_unit_test bias{};
-        bias.run_test();
+    static int run_test() {
+        {
+            Bias_regulator_unit_test bias{};
+            bias.run_test();
+        }
         return 0;
     }
 }
 
 int main() {
+    enable_ansi();
     return Unit_test::run_test();
 }

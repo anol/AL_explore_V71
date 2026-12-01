@@ -26,15 +26,13 @@ module;
 export module Component.Bias_DAC;
 import Type.Status_code;
 import Type.Abstract_DAC;
+import Utility.Linear_interpolation;
 
 
 export namespace Calibration {
     class Bias_DAC {
         Abstract::Abstract_DAC &use_DAC;
-        double the_low_setpoint{};
-        double the_high_setpoint{};
-        double the_low_volt{};
-        double the_high_volt{};
+        Utility::Linear_interpolation the_lerp{};
         int32_t the_DAC_mV{};
 
     public:
@@ -42,31 +40,41 @@ export namespace Calibration {
 
         void initialize() const;
 
-        void print_diag() const;
-
-        [[nodiscard]] uint32_t get_DAC_raw() const { return use_DAC.get(); }
-
-        [[nodiscard]] bool set_DAC_raw(const uint32_t value) const { return use_DAC.set(value); }
-
         [[nodiscard]] Status_code set_DAC_mV(int32_t bias_mV);
 
-        [[nodiscard]] int32_t get_DAC_mV() const { return the_DAC_mV; }
+        void print_diag() const;
 
-        void set_setpoints(const int32_t low, const int32_t high) {
-            the_low_setpoint = low;
-            the_high_setpoint = high;
+        [[nodiscard]] uint32_t get_DAC_raw() const {
+            return use_DAC.get();
         }
 
-        void get_setpoints(int32_t &low, int32_t &high) const ;
-
-        void set_setpoint_volt(const int32_t low_volt, const int32_t high_volt) {
-            the_low_volt = low_volt;
-            the_high_volt = high_volt;
+        [[nodiscard]] bool set_DAC_raw(const uint32_t value) const {
+            return use_DAC.set(value);
         }
 
-        void get_setpoint_volt(int32_t &low_volt, int32_t &high_volt) const;
+        [[nodiscard]] int32_t get_DAC_mV() const {
+            return the_DAC_mV;
+        }
+
+        bool set_setpoints(const int32_t low, const int32_t high) {
+            return the_lerp.set_y(low, high);
+        }
+
+        void get_setpoints(int32_t &low, int32_t &high) const {
+            the_lerp.get_y(low, high);
+        }
+
+        bool set_setpoint_volt(const int32_t low_volt, const int32_t high_volt) {
+            return the_lerp.set_x(low_volt, high_volt);
+        }
+
+        void get_setpoint_volt(int32_t &low_volt, int32_t &high_volt) const {
+            the_lerp.get_x(low_volt, high_volt);
+        }
 
     private:
-        [[nodiscard]] uint32_t mV_to_DAC(double bias_mV) const;
+        [[nodiscard]] uint32_t mV_to_DAC(const int32_t bias_mV) const {
+            return the_lerp.evaluate_y_at_x(bias_mV);
+        }
     };
 } // Calibration

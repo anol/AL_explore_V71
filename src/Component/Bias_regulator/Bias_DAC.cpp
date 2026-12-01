@@ -40,15 +40,6 @@ namespace Calibration {
         use_DAC.set(Initial_DAC_setting);
     }
 
-    uint32_t Bias_DAC::mV_to_DAC(const double bias_mV) const {
-        const auto bias_range = the_high_volt - the_low_volt;
-        const auto DAC_range = the_high_setpoint - the_low_setpoint;
-        const auto factor = DAC_range / bias_range;
-        const auto offset = factor * (bias_mV - the_low_volt);
-        const auto DAC_value = static_cast<uint32_t>(the_low_setpoint + offset);
-        return DAC_value;
-    }
-
     Status_code Bias_DAC::set_DAC_mV(const int32_t bias_mV) {
         the_DAC_mV = bias_mV;
         if (bias_mV > -30000 || bias_mV < -48000) {
@@ -64,20 +55,10 @@ namespace Calibration {
     }
 
     void Bias_DAC::print_diag() const {
+        int32_t low_setpoint, high_setpoint;
+        the_lerp.get_y(low_setpoint, high_setpoint);
         const auto DAC_raw = use_DAC.get();
-        printf("DAC: raw=%d, mV=%d, low-set=%d, high-set=%d\r\n",
-               DAC_raw, the_DAC_mV,
-               static_cast<uint32_t>(round(the_low_setpoint)),
-               static_cast<uint32_t>(round(the_high_setpoint)));
-    }
-
-    void Bias_DAC::get_setpoint_volt(int32_t &low_volt, int32_t &high_volt) const {
-        low_volt = static_cast<int32_t>(round(the_low_volt));
-        high_volt = static_cast<int32_t>(round(the_high_volt));
-    }
-
-    void Bias_DAC::get_setpoints(int32_t &low, int32_t &high) const {
-        low = static_cast<int32_t>(round(the_low_setpoint));
-        high = static_cast<int32_t>(round(the_high_setpoint));
+        printf("DAC: raw=%d, mV=%d, low-set=%d, high-set=%d, OOR=%d, BIC=%d\r\n",
+               DAC_raw, the_DAC_mV, low_setpoint, high_setpoint, cnt_out_of_range, cnt_busy_in_cal);
     }
 } // Calibration
