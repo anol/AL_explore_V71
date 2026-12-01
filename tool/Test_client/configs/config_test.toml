@@ -269,8 +269,8 @@ int_hold_tune = 31
 int_hold_delay = 5
 int_hold_source = 2
 readout_list_mode = 0
-readout_en_spi_forced_start = 1
-readout_en_ext_hold_start = 1 #finding the offset
+readout_en_spi_forced_start = 0
+readout_en_ext_hold_start = 0 #finding the offset
 readout_en_int_hold_start = 1 #normal opperation
 
 [REG.amux_ctrl]

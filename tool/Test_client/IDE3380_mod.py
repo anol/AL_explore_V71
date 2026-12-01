@@ -108,7 +108,7 @@ def send_command_nak(ser, sent_data, expected_response):
         print(bcolors.FAIL + f"{sent_data} command failed")
 
 
-def IDE3380_serial_setup_f(ser, config_file="configs/config_test.toml"):
+def IDE3380_serial_setup_f(ser, config_file="configs/config_test.toml", ASIC_NUM=1):
     script_dir = os.path.dirname(__file__)  # Filepath for this script
     toml_file_path = os.path.join(script_dir, config_file)
     bitmap_toml_file_path = os.path.join(script_dir, "configs/bitmap.toml")
@@ -116,6 +116,11 @@ def IDE3380_serial_setup_f(ser, config_file="configs/config_test.toml"):
         data = tomllib.load(file)
     with open(bitmap_toml_file_path, "rb") as file:
         bitmap = tomllib.load(file)
+
+    # Select ASIC
+    command = f"ASIC {ASIC_NUM}\n"
+    expected = f"OK={ASIC_NUM}"
+    send_command(ser, command.encode(), expected.encode())
 
     # Process REG category
     category_name = "REG"
