@@ -27,7 +27,7 @@ module;
 
 module Component.IDE3380_test_pedestal;
 import Type.Abstract_scenario;
-import Component.IDE3380_interface;
+import Component.IDE3380_provider;
 import Component.Histogram_storage;
 import Support.Instruction_major;
 import Support.Configuration_repository;
@@ -96,6 +96,17 @@ namespace Calibration {
     void IDE3380_test_pedestal::print_diag() const {
         printf("CAL_TEST_PEDESTAL: countdown=%d, iterator=%d\r\n",
                the_readout_countdown, use_readout_control.get_TXD_iteration());
+    }
+
+    void IDE3380_test_pedestal::print_pedestals() const {
+        printf("Channel pedestals:\r\n");
+        for (int32_t channel = 0; channel < IDE3380_input_count; channel++) {
+            auto id = Application::Cal_input_1_offset + channel;
+            int32_t pedestal;
+            if (use_repository.get(id, pedestal).success()) {
+                printf("  Ch.%d: %d\r\n", channel + 1, pedestal);
+            }
+        }
     }
 
     int32_t IDE3380_test_pedestal::weighted_mean_index(const uint32_t *data, const uint32_t size) {

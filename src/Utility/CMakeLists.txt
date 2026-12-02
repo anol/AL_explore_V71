@@ -25,6 +25,7 @@ target_sources(${THE_TARGET_NAME} PRIVATE
         Histogram.cppm
         IChunk_queue.cppm
         Json_printer.cppm
+        Linear_interpolation.cppm
         Ringbuffer.cppm
         Simple_bitset.cppm
         Simple_buffer.cppm
