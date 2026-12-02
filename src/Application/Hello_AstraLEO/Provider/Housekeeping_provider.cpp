@@ -86,7 +86,7 @@ int32_t ADC_to_mv(uint32_t value) {
 
 void Housekeeping_provider::print_ADC_channels() const {
     auto &ADC{use_board.get_ADC()};
-    const auto number_of_channels = ADC.get_number_of_channels();
+    const auto number_of_channels = 1; // ADC.get_number_of_channels();
     for (auto channel = 0; channel < number_of_channels; channel++) {
         if (uint32_t value; ADC.get(channel, value)) {
             const auto volt = Unit_converter::millivolt_to_volt(ADC_to_mv(value));
