@@ -31,27 +31,11 @@ namespace Calibration {
     volatile int32_t Bias_ADC::the_last_sense{};
 
     void Bias_ADC::print_diag() const {
-        const uint32_t ADC_raw{read_ADC_raw()};
-        const int32_t ADC_mV{to_mV(ADC_raw)};
+        int32_t low_setpoint, high_setpoint;
+        the_lerp.get_y(low_setpoint, high_setpoint);
+        const auto ADC_raw{read_ADC_raw()};
+        const auto ADC_mV{ADC_to_mV(static_cast<int32_t>(ADC_raw))};
         printf("ADC: raw=%d, mV=%d, low-set=%d, high-set=%d\r\n",
-               ADC_raw, ADC_mV,
-               static_cast<uint32_t>(round(the_low_setpoint)),
-               static_cast<uint32_t>(round(the_high_setpoint)));
-    }
-
-    void Bias_ADC::calibrate() {
-        the_ADC_to_mV_A = (the_low_setpoint - the_high_setpoint) / (the_low_volt - the_high_volt);
-        the_ADC_to_mV_B = the_high_setpoint - the_ADC_to_mV_A * (the_high_volt);
-    }
-
-    int32_t Bias_ADC::read_ADC_mV() const {
-        uint32_t value;
-        use_ADC.get(0, value);
-        return to_mV(value);
-    }
-
-    int32_t Bias_ADC::to_mV(const uint32_t ADC) const {
-        const auto bias_volt = the_ADC_to_mV_A * ADC + the_ADC_to_mV_B;
-        return static_cast<int32_t>(bias_volt);
+               ADC_raw, ADC_mV, low_setpoint, high_setpoint);
     }
 } // Temperature

@@ -33,10 +33,10 @@ static bool enable_ansi() {
 import Bias_regulator_unit_test;
 
 namespace Unit_test {
-    static int run_test() {
+    static int test() {
         {
-            Bias_regulator_unit_test bias{};
-            bias.run_test();
+            Bias_regulator_unit_test test{};
+            test.test();
         }
         return 0;
     }
@@ -44,5 +44,5 @@ namespace Unit_test {
 
 int main() {
     enable_ansi();
-    return Unit_test::run_test();
+    return Unit_test::test();
 }

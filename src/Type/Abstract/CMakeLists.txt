@@ -1,3 +1,11 @@
+target_include_directories(${THE_TARGET_NAME} PUBLIC
+        .
+)
+
+target_sources(${THE_TARGET_NAME} PUBLIC
+        Abstract_unit_test_helper.h
+)
+
 target_sources(${THE_TARGET_NAME} PRIVATE
         FILE_SET type_abstract_modules TYPE CXX_MODULES BASE_DIRS . FILES
         Abstract_ADC.cppm
@@ -20,4 +28,5 @@ target_sources(${THE_TARGET_NAME} PRIVATE
         Abstract_task.cppm
         Abstract_timer.cppm
         Abstract_UART.cppm
+        Abstract_unit_test.cppm
 )
