@@ -18,7 +18,7 @@ execute_process(
         OUTPUT_STRIP_TRAILING_WHITESPACE
 )
 
-set(IDE_SW_VERSION "1.8.5")
+set(IDE_SW_VERSION "1.9.0")
 
 project(${TARGET} VERSION ${IDE_SW_VERSION})
 
