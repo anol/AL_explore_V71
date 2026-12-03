@@ -3,7 +3,7 @@
 Build using GCC and C++20.
 Using FreeRTOS (FreeRTOSv202604.01-LTS).
 
-Current firmware version: **1.6.1** (`IDE_SW_VERSION` in `CMakeLists.txt`).
+Current firmware version: **1.9.0** (`IDE_SW_VERSION` in `CMakeLists.txt`).
 
 ## Building
 
@@ -15,7 +15,7 @@ directories are compiled in:
 |---|---|---|---|---|
 | `Hello_AstraLEO_EM` | `Hello_AstraLEO` | `Hello_AstraLEO_EM` | `AstraLEO_EM` | `SamV71` (produces `.elf`) |
 | `Hello_AstraLEO_Win11` | `Hello_AstraLEO` | `Hello_AstraLEO_Win11` | `Win11` | `Win11` |
-| `Unit_test` | — | `Unit_test` | `Win11` | `Win11` |
+| `Unit_test` | `Hello_AstraLEO` | `Unit_test` | `Win11` | `Win11` |
 | `Win_ethernet_test` / `V71_ethernet_test` | — | (on hold) | `Win11` / `AstraLEO_EM` | `Win11` / `SamV71` |
 
 ```sh
@@ -23,19 +23,11 @@ cmake --preset Hello_AstraLEO_EM
 cmake --build build/Hello_AstraLEO_EM
 ```
 
-## SPI (IDE3380 ASIC interface, V1.3)
+`Unit_test` (`src/Target/Unit_test/`) is a host executable that runs the test classes in
+`Test_suite/` (so far `Bias_regulator_unit_test`, covering `Bias_DAC`, `Bias_ADC` and the
+regulator) on top of `Abstract_unit_test` (`src/Type/Abstract/`) and the Win11 mockups.
 
-`SamV71_SPI` (`src/Platform/SamV71_platform/`) talks to up to five IDE3380 ASICs:
-
-- **Bitrate** 2 Mbps (was 100 kbps in V1.2).
-- **Mode** CPOL=0 (clock idles low), NCPHA=1 (data captured on the leading edge, changed
-  on the trailing edge).
-- **Chip select** is asserted *before* the SPI peripheral is enabled for each transfer.
-- **Pins** (`AstraLEO_EM_pin_table.cppm`): MISO has a pull-down, MOSI a pull-up.
-- **ASIC selection** is 1-based on the console: `AT+ASIC=<1..5>` selects, `AT+ASIC`
-  reports the current selection (both acknowledge with the 1-based number).
-
-## ADC and DAC (SiPM bias, work in progress)
+## ADC and DAC (SiPM bias regulation, V1.9)
 
 `Bias_DAC` and `Bias_ADC` (`src/Component/Bias_regulator/`) reach the hardware through
 `Abstract_board::get_DAC()` / `get_ADC()`, implemented on the V71 by `SamV71_DAC` and
@@ -49,17 +41,23 @@ cmake --build build/Hello_AstraLEO_EM
   conversion: it queues a `SamV71_ADC_request`, waits on its semaphore, and returns the
   raw 12-bit count.
 - **Pins** (`AstraLEO_EM_pin_table.cppm`): `DAC0` on PB13, `ADC0_0` on PD30.
+- **Calibration**: `Bias_DAC` and `Bias_ADC` each convert between millivolts and raw 12-bit
+  counts with a two-point `Utility::Linear_interpolation` (`src/Utility/`). The two points are
+  a pair of bias voltages (`AT+BIAS_CAL=<low_mV>,<high_mV>`, e.g. -35000 and -45000 mV) and the
+  DAC/ADC counts measured at them (`AT+BIAS_DAC_SET` / `AT+BIAS_ADC_SET=<low>,<high>`).
 - **Console**: `AT+BIAS_DAC=<value>` overrides the raw DAC value and `AT+BIAS_DAC` reads
-  it; `AT+BIAS_ADC` reads the raw ADC; `AT+BIAS_DAC_SET` and `AT+BIAS_ADC_SET` set/get the
-  -30 V and -40 V calibration points; `AT+BIAS` shows setpoint, voltage and error (see the
-  command table below for the rest of the `AT+BIAS_*` family).
+  it; `AT+BIAS_ADC` reads the raw ADC; `AT+BIAS` shows setpoint, voltage and error, and
+  `AT+BIAS_DIAG` the full calibration state (see the command table below for the rest of the
+  `AT+BIAS_*` family).
 - **`Bias_regulator_task`** (`src/Component/Bias_regulator/`) is a FreeRTOS task owned by
   `Housekeeping_provider`. It owns the `Bias_calibration` (and through it `Bias_DAC` /
   `Bias_ADC`), which `Service_provider` also hands to the instrument calibration provider and
-  the mode controller's `Startup_task`. Every second it runs one pass of the
-  temperature-compensated bias regulation, holding the mode controller's start semaphore for the
-  duration of the pass. It holds the board's I2C bus, but the temperature it regulates against
-  is still a fixed 20.00 °C.
+  the mode controller's `Startup_task`. Every second it reads the average temperature from the
+  housekeeper's `Temperature_task` and runs one pass of the temperature-compensated bias
+  regulation, holding the mode controller's start semaphore for the duration of the pass. The
+  setpoint is `C25 + coeff × (T − 25 °C)`, with the 25 °C setpoint (`AT+BIAS_C25`) and the
+  coefficient (`AT+BIAS_TEMP_SET=<a>,<b>`) stored in the configuration. `AT+BIAS_TEMP` reads the
+  temperature used, and in calibration mode `AT+BIAS_TEMP=<temp>` (°C/100) overrides it.
 - **Operating modes** (`Mode_control_provider`): the operational modes `IDLE`, `NOMINAL` and
   `DEMO` (stored in the configuration as `Active_mode`), plus two transient ones that are never
   stored. The mode controller holds the start semaphore in both, which halts the bias regulation:
@@ -74,7 +72,10 @@ cmake --build build/Hello_AstraLEO_EM
   - Only legal in calibration mode (otherwise NACK'ed with `ERROR=NOT IN CALIBRATION MODE`,
     preceded by e.g. `<< ERROR: ILLEGAL IN IDLE MODE, USE AT+MODE_CAL. >>`):
     `AT+CAL_DIAG`, `AT+CAL_DUMP`, `AT+CAL_TEST_BIAS`, `AT+CAL_TEST_NOISE`, `AT+CAL_TEST_OFFSET`,
-    `AT+CAL_TEST_PEDESTAL`, `AT+CAL_TRACE`, `AT+BIAS_SET=<bias_mV>` and `AT+BIAS_DAC=<data12>`.
+    `AT+CAL_TEST_PEDESTAL`, `AT+CAL_TRACE`, `AT+BIAS_SET=<bias_mV>`, `AT+BIAS_DAC=<data12>` and
+    `AT+BIAS_TEMP=<temp>`.
+
+![The bias voltage regulator](doc/Bias Voltage Control.svg)
 
 ## I2C and temperature sensors (V1.6)
 
@@ -89,8 +90,21 @@ reached through `Abstract_board::get_I2C()` and owned/initialized by `AstraLEO_E
 - **Pins** (`AstraLEO_EM_pin_table.cppm`): SDA (TWD0) on PA3, SCL (TWCK0) on PA4, both open drain.
 - **`Temperature_task`** (`src/Component/Temperature_sensor/`), owned by
   `Housekeeping_provider`, polls six TMP1075 sensors (addresses 0x48–0x4D) every 2 s and
-  keeps their average; `AT+HOUSE` prints it along with each sensor's reading.
+  keeps their average, which the bias regulator uses; `AT+HOUSE` prints it along with each
+  sensor's reading. Like the regulator, it is halted in startup and calibration mode.
 - `Win11` builds use `Mockup_I2C` (`src/Platform/Win11_platform/`) instead.
+
+## SPI (IDE3380 ASIC interface, V1.3)
+
+`SamV71_SPI` (`src/Platform/SamV71_platform/`) talks to up to five IDE3380 ASICs:
+
+- **Bitrate** 2 Mbps (was 100 kbps in V1.2).
+- **Mode** CPOL=0 (clock idles low), NCPHA=1 (data captured on the leading edge, changed
+  on the trailing edge).
+- **Chip select** is asserted *before* the SPI peripheral is enabled for each transfer.
+- **Pins** (`AstraLEO_EM_pin_table.cppm`): MISO has a pull-down, MOSI a pull-up.
+- **ASIC selection** is 1-based on the console: `AT+ASIC=<1..5>` selects, `AT+ASIC`
+  reports the current selection (both acknowledge with the 1-based number).
 
 ## Top-level modules
 
@@ -123,7 +137,8 @@ reached through `Abstract_board::get_I2C()` and owned/initialized by `AstraLEO_E
   in `Target/On_hold/`).
 - **`Type/`** — shared type definitions: abstract hardware interfaces (`Abstract/`), basic
   value/status types (`Basic/`) and generic transfer-request types (`Generic/`).
-- **`Utility/`** — small, dependency-free helpers (ring buffer, simple string/math) used
+- **`Utility/`** — small, dependency-free helpers (ring buffer, simple string/math, unit
+  conversion, two-point linear interpolation) used
   throughout the rest of the tree.
 
 ![Top-level module dependency graph](doc/top_level_dependencies.svg)
@@ -229,9 +244,8 @@ with the triangle if you don't need them).
 | Command | Description |
 |---|---|
 | `AT+DEMO_CADENCE=<seconds(int 0..1000000)>` | Set telemetry interval (s) in Demonstration Mode. |
-| `AT+DEMO_CHANNEL=<channel(int 0..18)>` | Set channel to be used in live view demo. 0=inhibit readout, 1..16=input channel, 17=analog summing, 18=digital summing. |
-| `AT+IDLE_CADENCE=<seconds(int 0..1000000)>` | Set telemetry interval (s) in Idle Mode. |
-| `AT+MODE_CAL` | Set calibration mode (halts the bias regulation). |
+| `AT+DEMO_CHANNEL=<channel(int 0..18)>` | Set channel. 0=inhibit, 1..16=input, 17=analog sum, 18=digital sum. |
+| `AT+MODE_CAL` | Set calibration mode. |
 | `AT+MODE_DEMO` | Set demonstration mode. |
 | `AT+MODE_IDLE` | Set idle mode. |
 | `AT+MODE_NOMINAL` | Set nominal mode. |
@@ -253,21 +267,24 @@ with the triangle if you don't need them).
 
 | Command | Description |
 |---|---|
-| `AT+BIAS_ADC_SET=<v30(int 0..4095)>,<v40(int 0..4095)>` | Set the ADC -30V and -40V calibration points. |
-| `AT+BIAS_ADC_SET` | Get the ADC -30V and -40V calibration points. |
+| `AT+BIAS_ADC_SET=<low(int 0..4095)>,<high(int 0..4095)>` | Set the ADC calibration points (e.g. at -35V and -45V). |
+| `AT+BIAS_ADC_SET` | Get the ADC calibration points. |
 | `AT+BIAS_ADC` | Get the raw ADC reading. |
 | `AT+BIAS_C25=<bias_mV(int -50000..0)>` | Set the 25C bias setpoint. 0=use temperature. |
 | `AT+BIAS_C25` | Get the 25C bias setpoint. |
-| `AT+BIAS_DAC=<data12(int 0..4095)>` | Override the DAC setting. |
-| `AT+BIAS_DAC_SET=<v30(int 0..4095)>,<v40(int 0..4095)>` | Set the DAC -30V and -40V calibration points. |
-| `AT+BIAS_DAC_SET` | Get the DAC -30V and -40V calibration points. |
+| `AT+BIAS_CAL=<low_mV(int -50000..0)>,<high_mV(int -50000..0)>` | Set the calibration point voltages (e.g. -35000mV and -45000mV). |
+| `AT+BIAS_CAL` | Get the calibration point voltages. |
+| `AT+BIAS_DAC=<data12(int 0..4095)>` | OVERRIDE the DAC setting. |
+| `AT+BIAS_DAC_SET=<low(int 0..4095)>,<high(int 0..4095)>` | Set the DAC calibration points (e.g. at -35V and -45V). |
+| `AT+BIAS_DAC_SET` | Get the DAC calibration points. |
 | `AT+BIAS_DAC` | Get the raw DAC setting. |
 | `AT+BIAS_DIAG` | Misc. diagnostic information wrt. bias voltage. |
 | `AT+BIAS_ERROR` | Get the bias voltage error. |
-| `AT+BIAS_SET=<bias_mV(int -50000..0)>` | Override the temp. compensated bias setpoint. |
+| `AT+BIAS_SET=<bias_mV(int -50000..0)>` | OVERRIDE the temp. compensated bias setpoint. |
 | `AT+BIAS_SET` | Get the temp. compensated bias setpoint. |
-| `AT+BIAS_TEMP_SET=<a(int -1000000..1000000)>,<b(int -1000000..1000000)>,<c(int -1000000..1000000)>` | Set the temperature correction factors. |
+| `AT+BIAS_TEMP_SET=<a(int -1000000..1000000)>,<b(int -1000000..1000000)>` | Set the temperature correction factors. |
 | `AT+BIAS_TEMP_SET` | Get the temperature correction. |
+| `AT+BIAS_TEMP=<temp(int -10000..+10000)>` | OVERRIDE the temperature reading (C/100). |
 | `AT+BIAS_TEMP` | Get the temperature. |
 | `AT+BIAS_VOLT` | Get the bias voltage. |
 | `AT+BIAS` | Show setpoint, voltage and error. |
@@ -367,57 +384,62 @@ with the triangle if you don't need them).
 | 43 | `gain` |  |
 | 44 | `GET` |  |
 | 45 | `HELP` |  |
-| 46 | `HIGH` |  |
-| 47 | `HOLD` |  |
-| 48 | `HOUSE` |  |
-| 49 | `Housekeeping` |  |
-| 50 | `idle` |  |
-| 51 | `IDLE` |  |
-| 52 | `INPUT` |  |
-| 53 | `Instrument_calibration` |  |
-| 54 | `integration_time` |  |
-| 55 | `LOAD` |  |
-| 56 | `LOW` |  |
-| 57 | `micro_sievert` |  |
-| 58 | `millis` |  |
-| 59 | `MODE` |  |
-| 60 | `Mode_control` |  |
-| 61 | `N42` |  |
-| 62 | `NOISE` |  |
-| 63 | `nominal` |  |
-| 64 | `NOMINAL` |  |
-| 65 | `offset` |  |
-| 66 | `OFFSET` |  |
-| 67 | `OVERRIDE` |  |
-| 68 | `parameter` |  |
-| 69 | `pedestal` |  |
-| 70 | `PEDESTAL` |  |
-| 71 | `R6` |  |
-| 72 | `readout_count` |  |
-| 73 | `REG` |  |
-| 74 | `reg_addr` |  |
-| 75 | `RESET` |  |
-| 76 | `RESTORE` |  |
-| 77 | `result` |  |
-| 78 | `SAVE` |  |
-| 79 | `Science_data` |  |
-| 80 | `seconds` |  |
-| 81 | `serial_number` |  |
-| 82 | `SET` |  |
-| 83 | `simple_R6` |  |
-| 84 | `start_threshold` |  |
-| 85 | `STATUS` |  |
-| 86 | `stop_count` |  |
-| 87 | `TEMP` |  |
-| 88 | `TEST` |  |
-| 89 | `THRESHOLD` |  |
-| 90 | `time` |  |
-| 91 | `TIME` |  |
-| 92 | `TRACE` |  |
-| 93 | `v30` |  |
-| 94 | `v40` |  |
-| 95 | `VERSION` |  |
-| 96 | `VOLT` |  |
+| 46 | `high` |  |
+| 47 | `HIGH` |  |
+| 48 | `high_mV` |  |
+| 49 | `HOLD` |  |
+| 50 | `HOUSE` |  |
+| 51 | `Housekeeping` |  |
+| 52 | `idle` |  |
+| 53 | `IDLE` |  |
+| 54 | `INPUT` |  |
+| 55 | `Instrument_calibration` |  |
+| 56 | `integration_time` |  |
+| 57 | `LOAD` |  |
+| 58 | `low` |  |
+| 59 | `LOW` |  |
+| 60 | `low_mV` |  |
+| 61 | `micro_sievert` |  |
+| 62 | `millis` |  |
+| 63 | `MODE` |  |
+| 64 | `Mode_control` |  |
+| 65 | `N42` |  |
+| 66 | `NOISE` |  |
+| 67 | `nominal` |  |
+| 68 | `NOMINAL` |  |
+| 69 | `offset` |  |
+| 70 | `OFFSET` |  |
+| 71 | `OVERRIDE` |  |
+| 72 | `parameter` |  |
+| 73 | `pedestal` |  |
+| 74 | `PEDESTAL` |  |
+| 75 | `R6` |  |
+| 76 | `readout_count` |  |
+| 77 | `REG` |  |
+| 78 | `reg_addr` |  |
+| 79 | `RESET` |  |
+| 80 | `RESTORE` |  |
+| 81 | `result` |  |
+| 82 | `SAVE` |  |
+| 83 | `Science_data` |  |
+| 84 | `seconds` |  |
+| 85 | `serial_number` |  |
+| 86 | `SET` |  |
+| 87 | `simple_R6` |  |
+| 88 | `start_threshold` |  |
+| 89 | `STATUS` |  |
+| 90 | `stop_count` |  |
+| 91 | `temp` |  |
+| 92 | `TEMP` |  |
+| 93 | `TEST` |  |
+| 94 | `THRESHOLD` |  |
+| 95 | `time` |  |
+| 96 | `TIME` |  |
+| 97 | `TRACE` |  |
+| 98 | `v30` |  |
+| 99 | `v40` |  |
+| 100 | `VERSION` |  |
+| 101 | `VOLT` |  |
 | 255 | `"Wildcard"` | Special purpose, used in search |
 <!-- END:Domain_keyword -->
 
