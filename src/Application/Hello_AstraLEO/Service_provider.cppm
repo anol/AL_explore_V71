@@ -4,7 +4,7 @@ module;
 
 export module Application.Service_provider;
 import Application.Configuration_manager_provider;
-import Application.Front_end_provider;
+import Application.FPGA_interface_provider;
 import Application.Housekeeping_provider;
 import Application.Instrument_calibration_provider;
 import Application.Mode_control_provider;
@@ -24,7 +24,7 @@ export namespace Application {
         Science_data_provider the_data_provider;
         Housekeeping_provider the_housekeeper;
         Instrument_calibration_provider the_instrument_calibration;
-        Front_end_provider the_front_end;
+        FPGA_interface_provider the_FPGA_interface;
         int deepsleep_active{};
         int prevent_sleep{};
         int send_debug_data{};
@@ -45,7 +45,7 @@ export namespace Application {
                                          the_configuration_manager.get_repository(), the_IDE3380,
                                          the_data_provider.get_histogram(), the_data_provider.get_event_counter(),
                                          the_mode_control, the_housekeeper),
-              the_front_end(board) {
+              the_FPGA_interface(board) {
             the_IDE3380.attach_histogram(the_data_provider.get_histogram());
             the_mode_control.attach_housekeeper(the_housekeeper);
         }
@@ -61,7 +61,7 @@ export namespace Application {
             the_data_provider.initialize();
             the_housekeeper.initialize();
             the_IDE3380.initialize();
-            the_front_end.initialize();
+            the_FPGA_interface.initialize();
         }
 
         bool on_indication(Instruction_major &instruction) override;

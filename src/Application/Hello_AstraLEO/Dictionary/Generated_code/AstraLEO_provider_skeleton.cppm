@@ -101,7 +101,7 @@ export namespace AstraLEO_interface {
         void v_ASIC(Transaction_major &) override;
     };
             
-    class Implement_Front_end_provider : public Abstract_Front_end_provider{
+    class Implement_FPGA_interface_provider : public Abstract_FPGA_interface_provider{
     protected:
         void v_FPGA_WRITE_data8(Transaction_major &, int data8_2) override;
     };

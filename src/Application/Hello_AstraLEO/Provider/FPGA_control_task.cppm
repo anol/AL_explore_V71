@@ -14,7 +14,7 @@
 */
 
 /**
-* @file   Front_end_control_task.cppm
+* @file   FPGA_control_task.cppm
 * @author AndersEmilOlsen, IDEAS
 * @date   11.12.2026
 * @brief  
@@ -25,12 +25,12 @@ module;
 
 #include "Target_config.h"
 
-export module Application.Front_end_control_task;
+export module Application.FPGA_control_task;
 import Platform.FreeRTOS_task;
 import Type.Abstract_UART;
 
 namespace Application {
-    export class Front_end_control_task : public FreeRTOS::FreeRTOS_task {
+    export class FPGA_control_task : public FreeRTOS::FreeRTOS_task {
         enum {
             Priority   = Target_config::Startup_task_priority,
             Stack_size = Target_config::Startup_task_stack_size
@@ -40,23 +40,23 @@ namespace Application {
         bool the_initialized_flag{};
 
     public:
-        Front_end_control_task(Abstract::Abstract_UART &UART)
-            : FreeRTOS_task("Front-end task", Priority, Stack_size),
+        FPGA_control_task(Abstract::Abstract_UART &UART)
+            : FreeRTOS_task("FPGA_control_task", Priority, Stack_size),
               use_UART(UART) {
         };
 
         void initialize() override;
 
-        bool write(int data8) const;
+        [[nodiscard]] bool write(int data8) const;
 
         void task_loop() override;
     };
 
-    void Front_end_control_task::initialize() {
+    void FPGA_control_task::initialize() {
         the_initialized_flag = true;
     }
 
-    bool Front_end_control_task::write(int data8) const {
+    bool FPGA_control_task::write(int data8) const {
         bool success{};
         if (the_initialized_flag) {
             success = use_UART.put(data8).success();
@@ -71,13 +71,13 @@ namespace Application {
         return success;
     }
 
-    void Front_end_control_task::task_loop() {
+    void FPGA_control_task::task_loop() {
         enum { Start_delay_millis = 200, Delay_millis = 1000 };
         delay_until(Start_delay_millis);
         while (true) {
             uint8_t data;
             if (use_UART.get(&data).success()) {
-                printf("Front_end: rx=%d\r\n", data);
+                printf("FPGA control: rx=%d\r\n", data);
             } else {
                 delay_until(Delay_millis);
             }

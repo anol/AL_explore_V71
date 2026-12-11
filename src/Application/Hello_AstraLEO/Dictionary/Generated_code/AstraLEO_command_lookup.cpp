@@ -470,7 +470,7 @@ namespace AstraLEO_interface{
     };
 
     const Instruction_token token_FPGA_WRITE_data8[] = {
-        {help_FPGA_WRITE_data8, Cmd_FPGA_WRITE_data8, Key_Front_end},
+        {help_FPGA_WRITE_data8, Cmd_FPGA_WRITE_data8, Key_FPGA_interface},
         {End_token, "", No_key, (uint32_t)0, nullptr}
     };
 

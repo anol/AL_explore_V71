@@ -52,7 +52,7 @@ namespace Application
         if (!executed) { executed = the_instrument_calibration.on_indication(instruction); }
         if (!executed) { executed = the_configuration_manager.on_indication(instruction); }
         if (!executed) { executed = the_housekeeper.on_indication(instruction); }
-        if (!executed) { executed = the_front_end.on_indication(instruction); }
+        if (!executed) { executed = the_FPGA_interface.on_indication(instruction); }
         if (!executed)
         {
             printf("ERROR: NO_SUCH COMMAND, DIAG=%d.\r\n", static_cast<int>(instruction.get_command_id()));

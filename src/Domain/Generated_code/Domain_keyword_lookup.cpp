@@ -72,7 +72,7 @@ namespace Domain_interface {
         "format", // Key_format
         "FORMAT", // Key_FORMAT
         "FPGA", // Key_FPGA
-        "Front_end", // Key_Front_end
+        "FPGA_interface", // Key_FPGA_interface
         "gain", // Key_gain
         "GET", // Key_GET
         "HELP", // Key_HELP

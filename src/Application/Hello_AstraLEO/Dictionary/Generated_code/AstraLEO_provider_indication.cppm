@@ -198,11 +198,11 @@ export namespace AstraLEO_interface {
         void p_CONFIG_SAVE(Instruction_major &);
     };
             
-    class Abstract_Front_end_provider : public Abstract_provider<Instruction_major> {
+    class Abstract_FPGA_interface_provider : public Abstract_provider<Instruction_major> {
     public:
-       using Lookup_table = Instruction_lookup<Abstract_Front_end_provider>;
+       using Lookup_table = Instruction_lookup<Abstract_FPGA_interface_provider>;
     public:
-        Abstract_Front_end_provider() : Abstract_provider(Key_Front_end){}
+        Abstract_FPGA_interface_provider() : Abstract_provider(Key_FPGA_interface){}
         bool on_indication(Instruction_major &) override;
     protected:
         virtual void v_FPGA_WRITE_data8(Instruction_major &, int data8_2) = 0;

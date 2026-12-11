@@ -169,10 +169,10 @@ Copyright (C) 2026 Integrated Detector Electronics AS
                 <arg key="LOAD" brief="Update all ASIC registers from current configuration."/>
             </arg>
         </provider>
-        <provider key="Front_end">
+        <provider key="FPGA_interface">
             <arg key="FPGA">
                 <arg key="WRITE">
-                    <arg integer="data8" brief="Send a command to the front-end FPGA."/>
+                    <arg integer="data8" brief="Send a command to the FPGA."/>
                 </arg>
             </arg>
         </provider>

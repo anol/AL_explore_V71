@@ -79,7 +79,7 @@ export namespace Domain_interface {
         Key_format,
         Key_FORMAT,
         Key_FPGA,
-        Key_Front_end,
+        Key_FPGA_interface,
         Key_gain,
         Key_GET,
         Key_HELP,

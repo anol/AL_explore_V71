@@ -124,7 +124,7 @@ Copyright (C) 2023 Integrated Detector Electronics AS
         <key name="Instrument_calibration"/>
         <key name="Mode_control"/>
         <key name="Science_data"/>
-        <key name="Front_end"/>
+        <key name="FPGA_interface"/>
 
     </keywords>
 </keyword_definition>

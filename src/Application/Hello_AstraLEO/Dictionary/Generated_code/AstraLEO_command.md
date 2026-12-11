@@ -109,11 +109,11 @@ Date: 11.12.2026
 | `AT+CONFIG=<offset(int 0..4095)>` | Get configuration attribute value. |
 | `AT+CONFIG_SAVE` | Save the current configuration to the persistent storage. |
 
-## Provider: Front_end
+## Provider: FPGA_interface
 
 | Command | Description |
 |---|---|
-| `AT+FPGA_WRITE=<data8(int 0..0xFF)>` | Send a command to the front-end FPGA. |
+| `AT+FPGA_WRITE=<data8(int 0..0xFF)>` | Send a command to the FPGA. |
 
 ## Provider: Housekeeping
 
