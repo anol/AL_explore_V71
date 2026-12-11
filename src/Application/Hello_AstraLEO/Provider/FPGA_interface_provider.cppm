@@ -42,7 +42,7 @@ namespace Application {
     public:
         explicit FPGA_interface_provider(Abstract::Abstract_board &board)
             : use_board(board),
-              the_FPGA_control(board.get_UART(Domain::Frontend_UART))  {
+              the_FPGA_control(board.get_UART(Domain::FPGA_interface_UART))  {
         }
 
         void initialize() {

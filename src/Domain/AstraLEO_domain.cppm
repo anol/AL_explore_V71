@@ -26,7 +26,7 @@ export module Domain.AstraLEO_domain;
 export namespace Domain {
     enum AstraLEO_domain   {
         Console_UART = 0,
-        Frontend_UART = 1,
+        FPGA_interface_UART = 1,
         Number_of_UARTS = 2,
     };
 } // Application_configuration

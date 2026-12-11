@@ -85,7 +85,7 @@
 <title>AstraLEO_EM_board&#45;&gt;SamV71_USART</title>
 <path fill="none" stroke="#1b6f60" d="M1458.03,-269.07C1467.82,-256.29 1479.18,-241.47 1487.76,-230.28"/>
 <polygon fill="#1b6f60" stroke="#1b6f60" points="1458.11,-268.96 1457.63,-276.15 1450.81,-278.48 1451.28,-271.29 1458.11,-268.96"/>
-<text text-anchor="middle" x="1524" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_console_UART</text>
+<text text-anchor="middle" x="1523" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_console_UART</text>
 </g>
 <!-- SamV71_UART -->
 <g id="node18" class="node">
@@ -99,7 +99,7 @@
 <title>AstraLEO_EM_board&#45;&gt;SamV71_UART</title>
 <path fill="none" stroke="#1b6f60" d="M1527.97,-278.24C1610.9,-261.59 1730.63,-237.56 1799.24,-223.79"/>
 <polygon fill="#1b6f60" stroke="#1b6f60" points="1527.9,-278.26 1522.8,-283.36 1516.13,-280.62 1521.23,-275.51 1527.9,-278.26"/>
-<text text-anchor="middle" x="1723" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_frontend_UART</text>
+<text text-anchor="middle" x="1741" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_FPGA_interface_UART</text>
 </g>
 <!-- SamV71_ADC -->
 <g id="node23" class="node">
@@ -111,9 +111,9 @@
 <!-- AstraLEO_EM_board&#45;&gt;SamV71_ADC -->
 <g id="edge22" class="edge">
 <title>AstraLEO_EM_board&#45;&gt;SamV71_ADC</title>
-<path fill="none" stroke="#1b6f60" d="M1528.04,-289.04C1597.5,-282.9 1695.49,-273.32 1781,-261.5 1860.92,-250.45 1953.08,-233.46 2008.38,-222.8"/>
-<polygon fill="#1b6f60" stroke="#1b6f60" points="1528.26,-289.02 1522.63,-293.52 1516.31,-290.06 1521.94,-285.55 1528.26,-289.02"/>
-<text text-anchor="middle" x="1889" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_ADC</text>
+<path fill="none" stroke="#1b6f60" d="M1528.07,-290.85C1605.25,-285.41 1718.73,-275.87 1817,-261.5 1883.72,-251.74 1959.89,-235.55 2008.42,-224.59"/>
+<polygon fill="#1b6f60" stroke="#1b6f60" points="1528.4,-290.83 1522.69,-295.24 1516.42,-291.66 1522.13,-287.26 1528.4,-290.83"/>
+<text text-anchor="middle" x="1914" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_ADC</text>
 </g>
 <!-- SamV71_DAC -->
 <g id="node27" class="node">
@@ -125,9 +125,9 @@
 <!-- AstraLEO_EM_board&#45;&gt;SamV71_DAC -->
 <g id="edge26" class="edge">
 <title>AstraLEO_EM_board&#45;&gt;SamV71_DAC</title>
-<path fill="none" stroke="#1b6f60" d="M1528.29,-292.14C1625.01,-286.98 1782.09,-277.07 1917,-261.5 2005.96,-251.23 2028.59,-249.43 2116,-230 2119.12,-229.31 2122.32,-228.54 2125.54,-227.73"/>
-<polygon fill="#1b6f60" stroke="#1b6f60" points="1528.22,-292.14 1522.44,-296.45 1516.24,-292.77 1522.02,-288.46 1528.22,-292.14"/>
-<text text-anchor="middle" x="2047" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_DAC</text>
+<path fill="none" stroke="#1b6f60" d="M1528.49,-293.18C1629.88,-288.81 1798.09,-279.46 1942,-261.5 2019.99,-251.77 2039.48,-247.9 2116,-230 2119.11,-229.27 2122.31,-228.48 2125.52,-227.65"/>
+<polygon fill="#1b6f60" stroke="#1b6f60" points="1528.44,-293.19 1522.61,-297.44 1516.45,-293.69 1522.28,-289.44 1528.44,-293.19"/>
+<text text-anchor="middle" x="2056" y="-251.05" font-family="Consolas" font-size="11.00" fill="#155a4e"> the_DAC</text>
 </g>
 <!-- SamV71_IO_pin -->
 <g id="node4" class="node">
