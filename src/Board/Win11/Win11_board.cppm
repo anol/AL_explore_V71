@@ -2,7 +2,6 @@
 // Created by aeols on 12.08.2026.
 //
 module;
-// #include <cassert>
 #include <cstdint>
 
 export module Board.Win11_board;
@@ -31,7 +30,7 @@ export namespace Board {
         void print_diagnostics() override;
 
         Abstract::Abstract_UART &get_UART(const std::uint8_t id) override {
-            // assert(id < Domain::Number_of_UARTS);
+            if (id >= Domain::Number_of_UARTS) { throw "Illegal UART ID"; }
             return the_UART[id];
         }
 
@@ -46,9 +45,5 @@ export namespace Board {
         Abstract::Abstract_IO_pin &get_pin(const Abstract::Abstract_pin_id id) override {
             return the_pin_table.get_pin(id);
         }
-
-        Mockup::Mockup_UART &get_mockup_UART() { return the_UART[0]; }
-
-        Mockup::Mockup_ADC &get_mockup_ADC() { return the_ADC; }
     };
 } // Board

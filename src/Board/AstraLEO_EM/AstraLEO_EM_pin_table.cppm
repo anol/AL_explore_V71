@@ -52,8 +52,8 @@ export namespace SamV71 {
             {Tag::Pin_FPGA_MOSI, "FPGA_MOSI(USART2)", Pin::Start_up, Pin::Port_D, 15, Pin::Mode_B, Pin::Input_normal},
             {Tag::Pin_FPGA_MISO, "FPGA_MISO(USART2)", Pin::Start_up, Pin::Port_D, 16, Pin::Mode_B, Pin::Input_normal},
             {Tag::Pin_FPGA_SCK, "FPGA_SCK(USART2)", Pin::Start_up, Pin::Port_D, 17, Pin::Mode_B, Pin::Input_normal},
-            {Tag::Pin_FPGA_UART_RX, "FPGA_UART_RX(UART4)", Pin::Start_up, Pin::Port_D, 18, Pin::Mode_B, Pin::Input_normal}, // UART4 Rx
-            {Tag::Pin_FPGA_UART_TX, "FPGA_UART_TX(UART4)", Pin::Start_up, Pin::Port_D, 19, Pin::Mode_B, Pin::Input_normal}, // UART4 Tx
+            {Tag::Pin_FPGA_UART_RX, "FPGA_UART_RX(UART4)", Pin::Start_up, Pin::Port_D, 18, Pin::Mode_C, Pin::Input_normal}, // UART4 Rx
+            {Tag::Pin_FPGA_UART_TX, "FPGA_UART_TX(UART4)", Pin::Start_up, Pin::Port_D, 19, Pin::Mode_C, Pin::Input_normal}, // UART4 Tx
             {Tag::Pin_ALT_WKUP6},
             {Tag::Pin_TEMP_ALERT},
 

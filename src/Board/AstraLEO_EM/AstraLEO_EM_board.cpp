@@ -28,7 +28,7 @@ namespace Board {
         the_pin_table.initialize();
         the_SPI.initialize();
         the_I2C.initialize();
-        the_UART.initialize();
+        the_console_UART.initialize();
         the_ADC.initialize();
         the_DAC.initialize();
     }
