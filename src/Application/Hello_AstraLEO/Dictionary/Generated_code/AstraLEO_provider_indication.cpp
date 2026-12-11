@@ -401,6 +401,25 @@ namespace AstraLEO_interface{
 }
 
 
+template<> const Abstract_Front_end_provider::Lookup_table::Instruction_entry
+    Abstract_Front_end_provider::Lookup_table::instruction_table[] = {
+    {&Abstract_Front_end_provider::p_FPGA_WRITE_data8, Cmd_FPGA_WRITE_data8},
+};
+
+namespace AstraLEO_interface{
+
+    bool Abstract_Front_end_provider::on_indication(Instruction_major &transaction) {
+        return Abstract_Front_end_provider::Lookup_table::lookup(this, transaction);
+    }
+
+    void Abstract_Front_end_provider::p_FPGA_WRITE_data8(Instruction_major &transaction){
+        int data8_2{transaction.get_token_integer(2)};
+        v_FPGA_WRITE_data8(transaction, data8_2);
+    }
+            
+}
+
+
 template<> const Abstract_Housekeeping_provider::Lookup_table::Instruction_entry
     Abstract_Housekeeping_provider::Lookup_table::instruction_table[] = {
     {&Abstract_Housekeeping_provider::p_DIAG, Cmd_DIAG},

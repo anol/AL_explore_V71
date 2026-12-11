@@ -30,7 +30,7 @@
 
 # FW1038 AstraLEO command version 5
 
-Date: 23.11.2026
+Date: 11.12.2026
 
 ## Provider: Mode_control
 
@@ -108,6 +108,12 @@ Date: 23.11.2026
 | `AT+CONFIG=<offset(int 0..4095)>,<data32(int 0..0x7FFFFFFF)>` | Set configuration attribute value. |
 | `AT+CONFIG=<offset(int 0..4095)>` | Get configuration attribute value. |
 | `AT+CONFIG_SAVE` | Save the current configuration to the persistent storage. |
+
+## Provider: Front_end
+
+| Command | Description |
+|---|---|
+| `AT+FPGA_WRITE=<data8(int 0..0xFF)>` | Send a command to the front-end FPGA. |
 
 ## Provider: Housekeeping
 

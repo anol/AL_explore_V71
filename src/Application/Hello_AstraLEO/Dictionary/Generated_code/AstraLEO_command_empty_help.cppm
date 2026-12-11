@@ -85,6 +85,7 @@ export namespace AstraLEO_interface{
     constexpr auto* help_CONFIG_DUMP{""};
     constexpr auto* help_CONFIG_LOAD{""};
     constexpr auto* help_CONFIG_SAVE{""};
+    constexpr auto* help_FPGA_WRITE_data8{""};
     constexpr auto* help_DIAG{""};
     constexpr auto* help_ECHO{""};
     constexpr auto* help_HELP{""};

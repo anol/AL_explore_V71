@@ -10,7 +10,8 @@ module Board.Win11_board;
 namespace Board {
     void Win11_board::initialize() {
         the_pin_table.initialize();
-        the_UART.initialize();
+        the_UART[Domain::Console_UART].initialize();
+        the_UART[Domain::Frontend_UART].initialize();
         the_SPI.initialize();
         the_I2C.initialize();
         the_ADC.initialize();

@@ -11,6 +11,8 @@ target_sources(${THE_TARGET_NAME} PRIVATE
         Configuration_manager_provider.cppm
         Configuration_store.cppm
         Default_configuration.cppm
+        Front_end_control_task.cppm
+        Front_end_provider.cppm
         Housekeeping_provider.cppm
         Instrument_calibration_provider.cppm
         Mode_control_provider.cppm

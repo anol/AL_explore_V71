@@ -18,8 +18,6 @@ namespace Board {
             {Domain::Pin_SPI_CS_ASIC3, "CS_ASIC3", true},
             {Domain::Pin_SPI_CS_ASIC4, "CS_ASIC4", true},
             {Domain::Pin_SPI_CS_ASIC5, "CS_ASIC5", true},
-            {Domain::Pin_SPI_CS_DAC0, "CS_DAC0", true},
-            {Domain::Pin_SPI_CS_DAC1, "CS_DAC1", true},
             {Domain::Pin_FPGA_CS_N, "CS_FPGA", true},
             {Domain::Pin_LED0, "LED0", false},
             {Domain::Pin_LED1, "LED1", false},

@@ -85,6 +85,7 @@ export namespace AstraLEO_interface{
     constexpr auto* help_CONFIG_DUMP{"Dump the current configuration."};
     constexpr auto* help_CONFIG_LOAD{"Load the current configuration from the persistent storage."};
     constexpr auto* help_CONFIG_SAVE{"Save the current configuration to the persistent storage."};
+    constexpr auto* help_FPGA_WRITE_data8{"Send a command to the front-end FPGA."};
     constexpr auto* help_DIAG{"Show miscellaneous diagnostic information."};
     constexpr auto* help_ECHO{"Toggle console echo ON/OFF."};
     constexpr auto* help_HELP{"Show the list of commands."};

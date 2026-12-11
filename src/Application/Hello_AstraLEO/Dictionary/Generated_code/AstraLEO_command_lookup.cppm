@@ -91,6 +91,7 @@ export namespace AstraLEO_interface{
         Cmd_CONFIG_DUMP,
         Cmd_CONFIG_LOAD,
         Cmd_CONFIG_SAVE,
+        Cmd_FPGA_WRITE_data8,
         Cmd_DIAG,
         Cmd_ECHO,
         Cmd_HELP,

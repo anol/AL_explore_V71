@@ -1,4 +1,5 @@
 module;
+#include <cstdint>
 
 export module Board.AstraLEO_EM_board;
 import Type.Abstract_board;
@@ -31,7 +32,7 @@ export namespace Board {
 
         void print_diagnostics() override;
 
-        Abstract_UART &get_UART() override { return the_UART; }
+        Abstract_UART &get_UART(uint8_t id) override { return the_UART; }
 
         Abstract_SPI &get_SPI() override { return the_SPI; }
 

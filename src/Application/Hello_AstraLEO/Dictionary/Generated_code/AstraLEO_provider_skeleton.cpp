@@ -259,6 +259,10 @@ void Implement_Configuration_manager_provider::v_CONFIG_SAVE(Transaction_major &
     std::cout << "Implement_Configuration_manager_provider::v_CONFIG_SAVE:" << std::endl;
 }
             
+void Implement_Front_end_provider::v_FPGA_WRITE_data8(Transaction_major &, int data8_2){
+    std::cout << "Implement_Front_end_provider::v_FPGA_WRITE_data8:" << "data8_2=" << data8_2 << std::endl;
+}
+            
 void Implement_Housekeeping_provider::v_DIAG(Transaction_major &){
     std::cout << "Implement_Housekeeping_provider::v_DIAG:" << std::endl;
 }

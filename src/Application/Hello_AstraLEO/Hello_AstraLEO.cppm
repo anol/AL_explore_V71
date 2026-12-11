@@ -11,6 +11,7 @@ import Application.Service_provider;
 import Application.AstraLEO_console;
 import Support.Heartbeat_task;
 import Domain.IO_pins;
+import Domain.AstraLEO_domain;
 
 export namespace Application {
     class Hello_AstraLEO : public Abstract::Abstract_application {
@@ -23,7 +24,7 @@ export namespace Application {
 
     public:
         explicit Hello_AstraLEO(Abstract::Abstract_board &board)
-            : use_UART(board.get_UART()),
+            : use_UART(board.get_UART(Domain::Console_UART)),
               use_LED0(board.get_pin(Domain::Pin_LED0)),
               use_LED1(board.get_pin(Domain::Pin_LED1)),
               the_service_provider(board, the_console.get_console()) {

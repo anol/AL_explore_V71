@@ -469,6 +469,21 @@ namespace AstraLEO_interface{
         {End_token, "", No_key, (uint32_t)0, nullptr}
     };
 
+    const Instruction_token token_FPGA_WRITE_data8[] = {
+        {help_FPGA_WRITE_data8, Cmd_FPGA_WRITE_data8, Key_Front_end},
+        {End_token, "", No_key, (uint32_t)0, nullptr}
+    };
+
+    const Instruction_token token_FPGA_WRITE[] = {
+        {Integer_token, Key_data8, token_FPGA_WRITE_data8, 0, static_cast<int32_t>(0xFF)},
+        {End_token, "", No_key, (uint32_t)0, nullptr}
+    };
+
+    const Instruction_token token_FPGA[] = {
+        {Keyword_token, "WRITE", Key_WRITE, (uint32_t)0, token_FPGA_WRITE},
+        {End_token, "", No_key, (uint32_t)0, nullptr}
+    };
+
     const Instruction_token token_DIAG[] = {
         {help_DIAG, Cmd_DIAG, Key_Housekeeping},
         {End_token, "", No_key, (uint32_t)0, nullptr}
@@ -520,6 +535,7 @@ namespace AstraLEO_interface{
         {Keyword_token, "CAL", Key_CAL, (uint32_t)0, token_CAL},
         {Keyword_token, "ASIC", Key_ASIC, (uint32_t)0, token_ASIC},
         {Keyword_token, "CONFIG", Key_CONFIG, (uint32_t)0, token_CONFIG},
+        {Keyword_token, "FPGA", Key_FPGA, (uint32_t)0, token_FPGA},
         {Keyword_token, "DIAG", Key_DIAG, (uint32_t)0, token_DIAG},
         {Keyword_token, "ECHO", Key_ECHO, (uint32_t)0, token_ECHO},
         {Keyword_token, "HELP", Key_HELP, (uint32_t)0, token_HELP},

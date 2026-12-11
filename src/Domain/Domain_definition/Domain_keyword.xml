@@ -16,7 +16,7 @@ Copyright (C) 2023 Integrated Detector Electronics AS
  -->
 
 <?xml-stylesheet type="text/xsl" href="commands_to_html.xsl"?>
-<keyword_definition product_id="FW1038" name="Domain" version="5" interface="Domain_interface">
+<keyword_definition product_id="FW1038" name="Domain" version="6" interface="Domain_interface">
     <keywords>
         <key name="ADC"/>
         <key name="ALARM"/>
@@ -40,6 +40,7 @@ Copyright (C) 2023 Integrated Detector Electronics AS
         <key name="ENABLE"/>
         <key name="ERROR"/>
         <key name="FORMAT"/>
+        <key name="FPGA"/>
         <key name="GET"/>
         <key name="HELP"/>
         <key name="HIGH"/>
@@ -57,6 +58,7 @@ Copyright (C) 2023 Integrated Detector Electronics AS
         <key name="OVERRIDE"/>
         <key name="PEDESTAL"/>
         <key name="R6"/>
+        <key name="READ"/>
         <key name="REG"/>
         <key name="RESET"/>
         <key name="RESTORE"/>
@@ -70,6 +72,7 @@ Copyright (C) 2023 Integrated Detector Electronics AS
         <key name="TRACE"/>
         <key name="VERSION"/>
         <key name="VOLT"/>
+        <key name="WRITE"/>
 
         <key name="a"/>
         <key name="access"/>
@@ -121,6 +124,7 @@ Copyright (C) 2023 Integrated Detector Electronics AS
         <key name="Instrument_calibration"/>
         <key name="Mode_control"/>
         <key name="Science_data"/>
+        <key name="Front_end"/>
 
     </keywords>
 </keyword_definition>

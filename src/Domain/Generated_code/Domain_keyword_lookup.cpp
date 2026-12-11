@@ -71,6 +71,8 @@ namespace Domain_interface {
         "ERROR", // Key_ERROR
         "format", // Key_format
         "FORMAT", // Key_FORMAT
+        "FPGA", // Key_FPGA
+        "Front_end", // Key_Front_end
         "gain", // Key_gain
         "GET", // Key_GET
         "HELP", // Key_HELP
@@ -104,6 +106,7 @@ namespace Domain_interface {
         "pedestal", // Key_pedestal
         "PEDESTAL", // Key_PEDESTAL
         "R6", // Key_R6
+        "READ", // Key_READ
         "readout_count", // Key_readout_count
         "REG", // Key_REG
         "reg_addr", // Key_reg_addr
@@ -130,6 +133,7 @@ namespace Domain_interface {
         "v40", // Key_v40
         "VERSION", // Key_VERSION
         "VOLT", // Key_VOLT
+        "WRITE", // Key_WRITE
     };
 
     const char *get_keyword(unsigned char key) {

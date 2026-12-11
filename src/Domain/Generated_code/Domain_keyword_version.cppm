@@ -33,7 +33,7 @@ export namespace FW1038
 {
     namespace version
     {
-        using keyword = std::integral_constant<uint8_t, 5>;
-        constexpr const char *keyword_string = "5";
+        using keyword = std::integral_constant<uint8_t, 6>;
+        constexpr const char *keyword_string = "6";
     }
 }

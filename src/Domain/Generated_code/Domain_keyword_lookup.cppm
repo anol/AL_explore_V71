@@ -29,7 +29,7 @@ import Support.Token_type;
 
 export namespace Domain_interface {
 
-    constexpr int get_keyword_version() { return 5; }
+    constexpr int get_keyword_version() { return 6; }
 
     const char *get_keyword(unsigned char key);
 
@@ -78,6 +78,8 @@ export namespace Domain_interface {
         Key_ERROR,
         Key_format,
         Key_FORMAT,
+        Key_FPGA,
+        Key_Front_end,
         Key_gain,
         Key_GET,
         Key_HELP,
@@ -111,6 +113,7 @@ export namespace Domain_interface {
         Key_pedestal,
         Key_PEDESTAL,
         Key_R6,
+        Key_READ,
         Key_readout_count,
         Key_REG,
         Key_reg_addr,
@@ -137,6 +140,7 @@ export namespace Domain_interface {
         Key_v40,
         Key_VERSION,
         Key_VOLT,
+        Key_WRITE,
         
         number_of_keys,
         Literal_value,

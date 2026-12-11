@@ -1,4 +1,5 @@
 module;
+#include <cstdint>
 
 export module Type.Abstract_board;
 export import Type.Abstract_I2C;
@@ -17,7 +18,7 @@ namespace Abstract {
 
         virtual void initialize() = 0;
 
-        virtual Abstract_UART &get_UART() = 0;
+        virtual Abstract_UART &get_UART(uint8_t id) = 0;
 
         virtual Abstract_SPI &get_SPI() = 0;
 
