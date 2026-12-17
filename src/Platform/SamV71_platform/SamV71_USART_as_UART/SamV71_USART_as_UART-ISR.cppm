@@ -11,7 +11,7 @@ module;
 #include "samv71q21b.h"
 #include "component/usart.h"
 
-module Platform.SamV71_USART:ISR;
+module Platform.SamV71_USART_as_UART:ISR;
 import :Config;
 import :Driver;
 

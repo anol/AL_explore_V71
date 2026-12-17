@@ -10,7 +10,7 @@ module;
 #include "samv71q21b.h"
 #include "component/usart.h"
 
-module Platform.SamV71_USART:Driver;
+module Platform.SamV71_USART_as_UART:Driver;
 import :Config;
 
 import Platform.FreeRTOS_queue;

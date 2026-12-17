@@ -6,7 +6,7 @@ module;
 
 #include <cstdint>
 
-export module Platform.SamV71_USART;
+export module Platform.SamV71_USART_as_UART;
 import :Config;
 import :Driver;
 import :ISR;
@@ -17,7 +17,7 @@ import Platform.SamV71_clock;
 
 export namespace SamV71
 {
-    class SamV71_USART : public Abstract::Abstract_UART
+    class SamV71_USART_as_UART : public Abstract::Abstract_UART
     {
         const uint8_t the_id;
         bool the_echo_flag{};
@@ -25,7 +25,7 @@ export namespace SamV71
         SamV71_USART_ISR the_ISR;
 
     public:
-        explicit SamV71_USART(uint8_t id)
+        explicit SamV71_USART_as_UART(uint8_t id)
             : the_id(id),
               the_driver(SamV71_USART_config::get_config(id)),
               the_ISR(SamV71_USART_config::get_config(id), the_driver)
@@ -54,7 +54,7 @@ export namespace SamV71
         [[nodiscard]] bool is_echo() const { return the_echo_flag; }
     };
 
-    void SamV71_USART::initialize()
+    void SamV71_USART_as_UART::initialize()
     {
         if (const auto* config = SamV71_USART_config::get_config(the_id))
         {
@@ -64,7 +64,7 @@ export namespace SamV71
         }
     }
 
-    bool SamV71_USART::for_each_input(Optional_user user, Optional_func func)
+    bool SamV71_USART_as_UART::for_each_input(Optional_user user, Optional_func func)
     {
         uint8_t data;
         while (the_driver.receive(&data))

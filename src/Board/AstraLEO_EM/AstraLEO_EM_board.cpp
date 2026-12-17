@@ -16,7 +16,7 @@ import Board.AstraLEO_EM_pin_table;
 import Platform.SamV71_clock;
 import Platform.SamV71_I2C;
 import Platform.SamV71_SPI;
-import Platform.SamV71_USART;
+import Platform.SamV71_USART_as_UART;
 import Platform.SamV71_platform;
 
 namespace Board {
