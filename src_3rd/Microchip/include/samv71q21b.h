@@ -292,7 +292,7 @@ void PIOB_Handler                  ( void );
 void PIOC_Handler                  ( void );
 void USART0_Handler                ( void );
 void ISR_USART1                ( void );
-void USART2_Handler                ( void );
+void ISR_USART2                ( void );
 void PIOD_Handler                  ( void );
 void PIOE_Handler                  ( void );
 void HSMCI_Handler                 ( void );
