@@ -13,6 +13,7 @@ target_sources(${THE_TARGET_NAME} PRIVATE
         Abstract_board.cppm
         Abstract_clock.cppm
         Abstract_DAC.cppm
+        Abstract_DMA.cppm
         Abstract_ethernet.cppm
         Abstract_I2C.cppm
         Abstract_IO_pin.cppm

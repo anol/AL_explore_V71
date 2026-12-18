@@ -19,6 +19,7 @@ target_sources(${THE_TARGET_NAME} PRIVATE
 )
 
 add_subdirectory(SamV71_ADC ${CMAKE_BINARY_DIR}/SamV71_ADC)
+add_subdirectory(SamV71_DMA ${CMAKE_BINARY_DIR}/SamV71_DMA)
 add_subdirectory(SamV71_I2C ${CMAKE_BINARY_DIR}/SamV71_I2C)
 add_subdirectory(SamV71_SPI ${CMAKE_BINARY_DIR}/SamV71_SPI)
 add_subdirectory(SamV71_UART ${CMAKE_BINARY_DIR}/SamV71_UART)
