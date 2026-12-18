@@ -34,8 +34,6 @@ namespace Generic {
         [[nodiscard]] Abstract_IO_pin &get_chip_select() const { return use_chip_select; }
         [[nodiscard]] uint8_t *get_transmit_buffer() const { return optional_send_buffer; }
         [[nodiscard]] uint8_t *get_receive_buffer() const { return optional_receive_buffer; }
-        void count_sent() { the_send_count++; }
-        void count_received() { the_receive_count++; }
         [[nodiscard]] bool is_more_to_send() const { return the_send_count < the_data_size; }
         [[nodiscard]] bool is_more_to_receive() const { return the_receive_count < the_data_size; }
         [[nodiscard]] bool is_all_received() const { return the_receive_count >= the_data_size; }
@@ -48,5 +46,8 @@ namespace Generic {
             optional_send_buffer = transmit;
             optional_receive_buffer = receive;
         }
+
+        void count_sent() { the_send_count++; }
+        void count_received() { the_receive_count++; }
     };
 } // Abstract

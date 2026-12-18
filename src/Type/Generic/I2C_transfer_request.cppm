@@ -59,6 +59,14 @@ namespace Generic {
         /** Next byte to send (host write). */
         [[nodiscard]] uint8_t get_next_byte() const { return the_count < the_data_size ? the_buffer[the_count] : 0xFF; }
 
+        [[nodiscard]] uint32_t get_value() const {
+            uint32_t value{};
+            for (uint8_t index = 0; index < the_data_size; index++) {
+                value = value << 8 | the_buffer[index];
+            }
+            return value;
+        }
+
         /** Store a received byte (host read). */
         void put_next_byte(const uint8_t data) {
             if (the_count < the_data_size) {
@@ -69,14 +77,5 @@ namespace Generic {
         void count_transferred() { the_count++; }
 
         void set_success(const bool success) { the_success_flag = success; }
-
-        /** The received value, assembled MSB first. */
-        [[nodiscard]] uint32_t get_value() const {
-            uint32_t value{};
-            for (uint8_t index = 0; index < the_data_size; index++) {
-                value = value << 8 | the_buffer[index];
-            }
-            return value;
-        }
     };
 } // Generic
